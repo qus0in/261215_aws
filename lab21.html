@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 괴담 생성기</title>
+  </head>
+  <body>
+    <h1>AI 괴담 생성기</h1>
+    <button id="btn">생성</button>
+    <p id="story"></p>
+    <script>
+      const story = document.querySelector("#story");
+      const btn = document.querySelector("#btn");
+      // 버튼을 클릭하면
+      btn.addEventListener("click", async () => {
+        const lambdaUrl =
+          "https://zxhvqixflhy6ykvkwnvjn2rusi0orkgw.lambda-url.ap-northeast-2.on.aws/";
+        const res = await fetch(lambdaUrl, {
+          method: "POST",
+        });
+        const data = await res.json();
+        const storyText = data.steps[1].content[0].text;
+        story.innerText = storyText;
+      });
+    </script>
+  </body>
+</html>
