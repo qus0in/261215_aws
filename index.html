@@ -7,5 +7,38 @@
   </head>
   <body>
     <h1>AI 괴담 생성기</h1>
+    <button id="btn">생성</button>
+    <section id="story"></section>
+    <script>
+      const story = document.querySelector("#story");
+      const btn = document.querySelector("#btn");
+      // 버튼을 클릭하면
+      btn.addEventListener("click", async () => {
+        // const GEMINI_API_KEY = "******";
+        const res = await fetch(
+          //   `https://generativelanguage.googleapis.com/v1beta/interactions?key=${GEMINI_API_KEY}`,
+          "https://5dhkhhxe6ds7msckdl4pjjrlsm0cpxqz.lambda-url.ap-northeast-2.on.aws/",
+          {
+            method: "POST",
+            // headers: {
+            //   //   "x-goog-api-key": GEMINI_API_KEY,
+            //   "Content-Type": "application/json",
+            //   //   "Api-Revision": "2026-05-20",
+            // },
+            // // 직렬화 전달
+            // body: JSON.stringify({
+            //   model: "gemini-3.5-flash-lite",
+            //   input:
+            //     "마크다운 없는 평문으로, 500자 이내의 나폴리탄/안전수칙 계열의 한글 괴담을 작성해줘.",
+            // }),
+          },
+        );
+        // console.log(await res.json());
+        const data = await res.json();
+        const storyText = data.steps[1].content[0].text;
+        // story.innerText = "스토리가 생성되었습니다!";
+        story.innerText = storyText;
+      });
+    </script>
   </body>
 </html>
